@@ -1,0 +1,177 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d22">
+
+    <title>{% block title %}Study Sphere{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="topbar">
+
+    <a class="brand" href="{{ url_for('index') }}">
+
+      <img
+    src="{{ url_for('static', filename='StudySphere_Logo_Main.png') }}"
+    alt="Study Sphere Logo"
+>
+
+        <span>
+            Study<span class="brand-accent">Sphere</span>
+            <small>LEARN · CONNECT · GROW</small>
+        </span>
+
+    </a>
+
+    <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        onclick="document.querySelector('.nav-links').classList.toggle('open')"
+    >
+        ☰
+    </button>
+
+    <div class="nav-links">
+
+        {% if session.get('user_id') %}
+
+            <a href="{{ url_for('index') }}">Overview</a>
+            <a href="{{ url_for('groups') }}">Groups</a>
+            <a href="{{ url_for('materials') }}">Materials</a>
+            <a href="{{ url_for('planner') }}">Planner</a>
+            <a href="{{ url_for('helper') }}">AI Helper</a>
+            <a href="{{ url_for('leaderboard') }}">Rewards</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+
+            <a class="nav-cta" href="{{ url_for('logout') }}">
+                Logout ↗
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">Log in</a>
+
+            <a class="nav-cta" href="{{ url_for('signup') }}">
+                Get started ↗
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+<main class="page-shell">
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            <div class="flash">
+
+                {% for m in messages %}
+                    <p>✦ &nbsp;{{ m }}</p>
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-inner">
+
+        <div class="footer-col footer-about">
+            <a class="footer-brand" href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='StudySphere_Logo_Main.png') }}" alt="">
+                <span>Study<b>Sphere</b></span>
+            </a>
+            <p>A learning community to organise your studies, share notes, plan goals and learn smarter with AI.</p>
+
+            <div class="social-row">
+                {% for label, url, icon in site.socials %}
+                <a href="{{ url }}" target="_blank" rel="noopener noreferrer"
+                   aria-label="{{ label }}" title="{{ label }}">{{ icon }}</a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('groups') }}">Study Groups</a>
+            <a href="{{ url_for('materials') }}">Materials</a>
+            <a href="{{ url_for('planner') }}">Planner</a>
+            <a href="{{ url_for('helper') }}">AI Helper</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>My Account</h4>
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('profile') }}">Student Profile</a>
+                <a href="{{ url_for('leaderboard') }}">Rewards &amp; Leaderboard</a>
+                <a href="{{ url_for('logout') }}">Log out</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Log in</a>
+                <a href="{{ url_for('signup') }}">Create account</a>
+            {% endif %}
+        </div>
+
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <a href="mailto:{{ site.email }}">✉ {{ site.email }}</a>
+            <span>☎ {{ site.phone }}</span>
+            <span>⌖ {{ site.address }}</span>
+            <span>◷ {{ site.hours }}</span>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 Study Sphere. All rights reserved.</span>
+        <span>AI answers are learning aids. Verify important facts with your course material.</span>
+        <span>MADE FOR CURIOUS MINDS ✦</span>
+
+            <div class="footer-team">
+        <h4>Meet the team</h4>
+
+        <div class="team-grid">
+            {% for m in site.team %}
+            <div class="team-card">
+                <span class="team-avatar">{{ m.name[:1]|upper }}</span>
+                <div>
+                    <b>{{ m.name }}</b>
+                    <small>{{ m.role }}</small>
+                    <div class="team-links">
+                        {% if m.linkedin %}<a href="{{ m.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{% endif %}
+                        {% if m.github %}<a href="{{ m.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+
+</footer>
+
+</body>
+</html>

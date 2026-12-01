@@ -1,0 +1,134 @@
+
+{% extends "base.html" %}
+
+{% block title %}Study materials — Study Sphere{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <span class="eyebrow">THE SHARED KNOWLEDGE LIBRARY</span>
+
+    <h1>Good notes. <em>Great minds.</em></h1>
+
+    <p>
+        Share useful resources and make learning easier for everyone.
+    </p>
+
+</div>
+
+<div class="content-grid wide-left">
+
+    <section class="surface">
+
+        <span class="eyebrow">CONTRIBUTE A RESOURCE</span>
+
+        <h2>Upload study notes</h2>
+
+        <form method="post" enctype="multipart/form-data">
+
+            <label>Resource title</label>
+
+            <input
+                name="title"
+                placeholder="e.g. Financial Accounting Notes"
+                required
+            >
+
+            <label>Subject</label>
+
+            <input
+                name="subject"
+                placeholder="e.g. Finance"
+                required
+            >
+
+            <label>Select a file</label>
+
+            <input
+                type="file"
+                name="file"
+                required
+            >
+
+            <p class="hint">
+                PDF, Office documents, TXT and common images · Max 16 MB
+            </p>
+
+            <button class="btn btn-primary">
+                Upload material ↗
+            </button>
+
+        </form>
+
+    </section>
+
+    <section>
+
+        <div class="surface-heading">
+
+            <div>
+                <span class="eyebrow">EXPLORE & DISCOVER</span>
+                <h2>Resource library</h2>
+            </div>
+
+        </div>
+
+        <form method="get" class="search-bar">
+
+            <input
+                name="subject"
+                placeholder="Filter by subject..."
+                value="{{ subject }}"
+            >
+
+            <button class="btn btn-primary">
+                Search
+            </button>
+
+        </form>
+
+        {% for m in materials %}
+
+            <article class="resource-card">
+
+                <span class="resource-icon">▤</span>
+
+                <div>
+
+                    <h3>{{ m.title }}</h3>
+
+                    <p>
+                        {{ m.subject }}
+                        <span>·</span>
+                        {{ m.created_at }}
+                    </p>
+
+                    <a href="{{ url_for('download',filename=m.filename) }}">
+                        Download resource ↓
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% else %}
+
+            <div class="surface empty-state">
+
+                <span>▤</span>
+
+                <p>
+                    No matching resources yet.
+                    Try another subject or upload the first one.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+{% endblock %}

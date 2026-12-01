@@ -1,0 +1,114 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'Create account' if mode=='signup' else 'Log in' }} — Study Sphere
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-layout">
+
+    <div class="auth-aside">
+
+        <span class="eyebrow">A SPACE TO BECOME MORE</span>
+
+        <h1>
+            {{ 'Your next chapter starts with one step.'
+            if mode=='signup'
+            else 'Good to have you back.' }}
+        </h1>
+
+        <p>
+            {{ 'Create your account and find your rhythm,
+            your resources and your people.'
+            if mode=='signup'
+            else 'Pick up where you left off.
+            Your goals are still waiting for you.' }}
+        </p>
+
+        <div class="auth-mark">✧</div>
+
+    </div>
+
+    <div class="surface auth-card">
+
+        <span class="eyebrow">
+            {{ 'JOIN THE COMMUNITY'
+            if mode=='signup'
+            else 'WELCOME BACK' }}
+        </span>
+
+        <h2>
+            {{ 'Create your account'
+            if mode=='signup'
+            else 'Log in to Study Sphere' }}
+        </h2>
+
+        <p class="form-intro">
+            {{ 'A few details and you’re ready to go.'
+            if mode=='signup'
+            else 'Enter your details to continue learning.' }}
+        </p>
+
+        <form method="post">
+
+            {% if mode=='signup' %}
+
+                <label>Full name</label>
+
+                <input
+                    name="name"
+                    placeholder="Your name"
+                    autocomplete="name"
+                    required
+                >
+
+            {% endif %}
+
+            <label>Email address</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="At least 6 characters"
+                minlength="6"
+                autocomplete="{{ 'new-password' if mode=='signup' else 'current-password' }}"
+                required
+            >
+
+            <button class="btn btn-primary full-btn">
+
+                {{ 'Create account' if mode=='signup' else 'Log in' }}
+
+                <span>↗</span>
+
+            </button>
+
+        </form>
+
+        <p class="switch-auth">
+
+            {{ 'Already a member?' if mode=='signup' else 'New to Study Sphere?' }}
+
+            <a href="{{ url_for('login' if mode=='signup' else 'signup') }}">
+                {{ 'Log in' if mode=='signup' else 'Create an account' }}
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

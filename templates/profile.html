@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}My profile — Study Sphere{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <span class="eyebrow">YOUR LEARNING IDENTITY</span>
+    <h1>Make it <em>yours.</em></h1>
+    <p>Keep your profile up to date as you grow.</p>
+</div>
+
+<div class="profile-layout">
+
+    <aside class="surface profile-side">
+        <div class="profile-avatar">{{ user.name[:1]|upper }}</div>
+        <h2>{{ user.name }}</h2>
+        <p class="profile-mail">{{ user.email }}</p>
+
+        {% if user.course or user.college %}
+        <p class="profile-edu">
+            🎓 {{ user.course }}{% if user.course and user.college %} · {% endif %}{{ user.college }}
+        </p>
+        {% endif %}
+
+        {% if user.bio %}<p class="profile-bio">{{ user.bio }}</p>{% endif %}
+
+        <div class="profile-links">
+            {% if user.linkedin %}<a href="{{ user.linkedin }}" target="_blank" rel="noopener noreferrer">in LinkedIn</a>{% endif %}
+            {% if user.github %}<a href="{{ user.github }}" target="_blank" rel="noopener noreferrer">GH GitHub</a>{% endif %}
+        </div>
+
+        <div class="profile-stats">
+            <div><strong>{{ user.points }}</strong><small>POINTS</small></div>
+            <div><strong>#{{ stats.rank }}</strong><small>RANK</small></div>
+            <div><strong>{{ stats.groups }}</strong><small>GROUPS</small></div>
+            <div><strong>{{ stats.done }}/{{ stats.tasks }}</strong><small>TASKS DONE</small></div>
+            <div><strong>{{ stats.uploads }}</strong><small>UPLOADS</small></div>
+            <div><strong>{{ user.streak }}</strong><small>STREAK</small></div>
+        </div>
+
+        <div class="badges profile-badges">
+            <span class="reward-badge">🌱 Getting Started</span>
+            {% if user.points >= 50 %}<span class="reward-badge">⭐ Focus Builder</span>{% endif %}
+            {% if user.points >= 100 %}<span class="reward-badge">🏆 Study Champion</span>{% endif %}
+        </div>
+    </aside>
+
+    <section class="surface profile-card">
+        <span class="eyebrow">PROFILE SETTINGS</span>
+        <h2>Edit your details</h2>
+
+        <form method="post">
+            <label>Name</label>
+            <input name="name" value="{{ user.name }}" required>
+
+            <label>Email address</label>
+            <input value="{{ user.email }}" disabled>
+
+            <div class="quiz-options-row">
+                <div>
+                    <label>Course / Class</label>
+                    <input name="course" value="{{ user.course or '' }}" placeholder="e.g. BCA, 2nd year">
+                </div>
+                <div>
+                    <label>College / School</label>
+                    <input name="college" value="{{ user.college or '' }}" placeholder="e.g. KTHM College">
+                </div>
+            </div>
+
+            <label>About me</label>
+            <textarea name="bio" maxlength="500"
+                placeholder="Tell your learning community a little about yourself...">{{ user.bio }}</textarea>
+
+            <label>LinkedIn link <small>(optional)</small></label>
+            <input name="linkedin" value="{{ user.linkedin or '' }}" placeholder="https://www.linkedin.com/in/your-name">
+
+            <label>GitHub link <small>(optional)</small></label>
+            <input name="github" value="{{ user.github or '' }}" placeholder="https://github.com/your-name">
+
+            <button class="btn btn-primary">Save profile ↗</button>
+        </form>
+    </section>
+
+</div>
+
+{% endblock %}

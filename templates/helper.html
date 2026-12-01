@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}AI Study Helper — Study Sphere{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <span class="eyebrow">YOUR PERSONAL STUDY COMPANION</span>
+    <h1>Curiosity meets <em>clarity.</em></h1>
+    <p>Ask questions, explore ideas and test what you know.</p>
+</div>
+
+<div class="image-strip">
+    <img src="{{ url_for('static', filename='img/study-desk.svg') }}" alt="Study desk with laptop and books">
+    <img src="{{ url_for('static', filename='img/tech-code.svg') }}" alt="Code editor window">
+    <img src="{{ url_for('static', filename='img/science-atom.svg') }}" alt="Atom and lab flask">
+</div>
+
+{% if not ai_ready %}
+<div class="setup-banner">
+    <b>⚙ AI key not set.</b>
+    Add <code>GEMINI_API_KEY=your_key</code> to the <code>.env</code> file and restart the app.
+    Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.
+</div>
+{% endif %}
+
+<div class="content-grid">
+
+    <section class="surface ai-panel">
+
+        <div class="ai-heading">
+            <span class="ai-orb">✧</span>
+            <div>
+                <span class="eyebrow">STUDY SPHERE AI</span>
+                <h2>Ask a question</h2>
+            </div>
+        </div>
+
+        <p class="form-intro">
+            Get a clear, student-friendly explanation with examples when useful.
+        </p>
+
+        <form method="post" class="ai-form">
+            <input type="hidden" name="action" value="ask">
+
+            <label>Your question</label>
+            <textarea name="question" required maxlength="2000"
+                placeholder="Explain a difficult concept in simple words...">{{ question }}</textarea>
+
+            <button class="btn btn-primary">Get study guidance ✧</button>
+        </form>
+
+        {% if answer %}
+        <div class="ai-answer">
+            <b>✧ &nbsp;Your study answer</b>
+            <div class="answer-text">{{ answer }}</div>
+        </div>
+        {% endif %}
+
+    </section>
+
+    <section class="surface ai-panel">
+
+        <div class="ai-heading">
+            <span class="ai-orb gold">✦</span>
+            <div>
+                <span class="eyebrow">TEST YOUR KNOWLEDGE</span>
+                <h2>Quick quiz generator</h2>
+            </div>
+        </div>
+
+        <p class="form-intro">
+            Pick a subject (or let us surprise you) and get a fresh, randomised multiple-choice quiz every time.
+        </p>
+
+        <form method="post" class="ai-form">
+            <input type="hidden" name="action" value="quiz">
+
+            <label>Subject</label>
+            <select name="subject">
+                <option value="random">🎲 Surprise me (random subject)</option>
+                {% for s in subjects %}
+                <option value="{{ s }}" {{ 'selected' if s == subject else '' }}>{{ s }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Specific topic <small>(optional)</small></label>
+            <input name="topic" maxlength="200"
+                value="{{ topic if not quiz else '' }}"
+                placeholder="e.g. Supply and demand, Loops, Newton's laws">
+
+            <div class="quiz-options-row">
+                <div>
+                    <label>Difficulty</label>
+                    <select name="level">
+                        {% for l in levels %}
+                        <option {{ 'selected' if l == level else '' }}>{{ l }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label>Questions</label>
+                    <select name="count">
+                        {% for n in [3, 5, 8, 10] %}
+                        <option value="{{ n }}" {{ 'selected' if n == count else '' }}>{{ n }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn btn-outline">Generate my quiz ↗</button>
+        </form>
+
+        {% if quiz %}
+        <div class="quiz" id="quiz" data-total="{{ quiz|length }}">
+
+            <div class="quiz-head">
+                <b>✦ &nbsp;Quiz: {{ topic }}</b>
+                <span class="count-pill" id="quiz-score">0 / {{ quiz|length }}</span>
+            </div>
+
+            {% if notice %}<p class="quiz-notice">{{ notice }}</p>{% endif %}
+
+            {% for q in quiz %}
+            {% set qi = loop.index0 %}
+            <div class="quiz-q" data-answer="{{ q.answer }}">
+                <p class="quiz-title"><span>{{ loop.index }}</span>{{ q.question }}</p>
+
+                {% for opt in q.options %}
+                <button type="button" class="quiz-opt" data-index="{{ loop.index0 }}">
+                    <i>{{ 'ABCDEFGH'[loop.index0] }}</i>{{ opt }}
+                </button>
+                {% endfor %}
+
+                {% if q.explanation %}
+                <p class="quiz-why" hidden>💡 {{ q.explanation }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <div class="quiz-result" id="quiz-result" hidden></div>
+            <img class="quiz-art" src="{{ url_for('static', filename='img/brain-quiz.svg') }}" alt="">
+        </div>
+
+        <script>
+        (function () {
+            var quiz = document.getElementById('quiz');
+            if (!quiz) return;
+            var total = parseInt(quiz.dataset.total, 10);
+            var score = 0, answered = 0;
+
+            quiz.querySelectorAll('.quiz-q').forEach(function (box) {
+                var correct = parseInt(box.dataset.answer, 10);
+                box.querySelectorAll('.quiz-opt').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        if (box.dataset.done) return;
+                        box.dataset.done = '1';
+                        var picked = parseInt(btn.dataset.index, 10);
+                        box.querySelectorAll('.quiz-opt').forEach(function (b) {
+                            b.disabled = true;
+                            if (parseInt(b.dataset.index, 10) === correct) b.classList.add('right');
+                        });
+                        if (picked === correct) { score++; } else { btn.classList.add('wrong'); }
+                        var why = box.querySelector('.quiz-why');
+                        if (why) why.hidden = false;
+                        answered++;
+                        document.getElementById('quiz-score').textContent = score + ' / ' + total;
+                        if (answered === total) {
+                            var r = document.getElementById('quiz-result');
+                            var msg = score === total ? '🏆 Perfect score!' :
+                                      score >= total / 2 ? '⭐ Nice work, keep going!' :
+                                      '🌱 Good start, review and try again!';
+                            r.textContent = msg + ' You scored ' + score + ' out of ' + total + '.';
+                            r.hidden = false;
+                        }
+                    });
+                });
+            });
+        })();
+        </script>
+        {% endif %}
+
+    </section>
+
+</div>
+
+<p class="hint">
+    AI responses are learning assistance.
+    Check important academic answers against your course material.
+</p>
+
+<script>
+document.querySelectorAll('.ai-form').forEach(function (f) {
+    f.addEventListener('submit', function () {
+        var b = f.querySelector('button');
+        b.disabled = true;
+        b.textContent = 'Thinking…';
+    });
+});
+</script>
+
+{% endblock %}

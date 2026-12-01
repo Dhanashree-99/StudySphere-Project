@@ -1,0 +1,212 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Study Sphere — Learn without limits
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-copy">
+
+        <span class="eyebrow">
+            <i></i> YOUR LEARNING COMMUNITY
+        </span>
+
+        <h1>
+            Make room for<br>
+            <em>brighter</em> thinking.
+        </h1>
+
+        <p class="hero-lead">
+            A smarter space to organize your learning,
+            exchange knowledge and turn your goals
+            into progress — together.
+        </p>
+
+        <div class="hero-actions">
+
+            <a class="btn btn-primary" href="{{ url_for('signup') }}">
+                Start your journey <span>↗</span>
+            </a>
+
+            <a class="btn btn-ghost" href="{{ url_for('login') }}">
+                I have an account
+            </a>
+
+        </div>
+
+        <div class="hero-proof">
+
+            <div class="proof-avatars">
+                <b>✦</b>
+                <b>◎</b>
+                <b>✧</b>
+            </div>
+
+            <span>A better way to learn, every day.</span>
+
+        </div>
+
+    </div>
+
+    <div class="hero-art">
+
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+
+        <div class="hero-logo-wrap">
+
+            <img
+                src="{{ url_for('static', filename='StudySphere_Logo_Main.png') }}"
+                alt="Study Sphere emblem"
+            >
+
+        </div>
+
+        <div class="floating-note note-top">
+            ✦ &nbsp; Learn together
+        </div>
+
+        <div class="floating-note note-bottom">
+            <span>✧</span> Progress starts here
+        </div>
+
+    </div>
+
+</section>
+
+<section class="intro-strip">
+
+    <span>ONE SPACE.</span>
+    <span>FOUR WAYS TO LEVEL UP.</span>
+    <span>ENDLESS POSSIBILITIES.</span>
+
+</section>
+
+<section class="feature-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="eyebrow">
+                THE STUDY SPHERE EXPERIENCE
+            </span>
+
+            <h2>
+                Everything you need<br>
+                to move <em>forward.</em>
+            </h2>
+
+        </div>
+
+        <p>
+            Bring your study routine, resources and
+            community into one beautifully simple space.
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature-card">
+
+            <span class="feature-icon">◈</span>
+
+            <small>01 / COMMUNITY</small>
+
+            <h3>Find your people.</h3>
+
+            <p>
+                Create study circles, meet learners and
+                make progress as a team.
+            </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <span class="feature-icon">▤</span>
+
+            <small>02 / RESOURCES</small>
+
+            <h3>Knowledge, shared.</h3>
+
+            <p>
+                Upload, discover and download notes
+                in one organized library.
+            </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <span class="feature-icon">◷</span>
+
+            <small>03 / FOCUS</small>
+
+            <h3>Make goals happen.</h3>
+
+            <p>
+                Plan your sessions, track tasks and
+                celebrate every milestone.
+            </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <span class="feature-icon">✧</span>
+
+            <small>04 / INTELLIGENCE</small>
+
+            <h3>Learn a little smarter.</h3>
+
+            <p>
+                Get AI study guidance, generate quizzes
+                and earn rewards.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section class="gallery-section">
+    <div class="gallery-grid">
+        <figure><img src="{{ url_for('static', filename='img/study-desk.svg') }}" alt="Study desk"><figcaption>Plan &amp; focus</figcaption></figure>
+        <figure><img src="{{ url_for('static', filename='img/tech-code.svg') }}" alt="Code editor"><figcaption>Learn tech skills</figcaption></figure>
+        <figure><img src="{{ url_for('static', filename='img/science-atom.svg') }}" alt="Science"><figcaption>Explore science</figcaption></figure>
+        <figure><img src="{{ url_for('static', filename='img/brain-quiz.svg') }}" alt="Quiz"><figcaption>Test yourself</figcaption></figure>
+    </div>
+</section>
+
+<section class="closing-cta">
+
+    <div>
+
+        <span class="eyebrow">
+            YOUR NEXT CHAPTER STARTS HERE
+        </span>
+
+        <h2>
+            Small steps. <em>Big futures.</em>
+        </h2>
+
+        <p>
+            Build a learning habit you can be proud of.
+        </p>
+
+    </div>
+
+    <a class="btn btn-light" href="{{ url_for('signup') }}">
+        Join Study Sphere ↗
+    </a>
+
+</section>
+
+{% endblock %}

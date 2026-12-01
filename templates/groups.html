@@ -1,0 +1,139 @@
+
+{% extends "base.html" %}
+
+{% block title %}Study groups — Study Sphere{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <span class="eyebrow">LEARN BETTER, TOGETHER</span>
+
+    <h1>Find your <em>circle.</em></h1>
+
+    <p>
+        Build a community around the subjects and ideas you love.
+    </p>
+
+</div>
+
+<div class="content-grid wide-left">
+
+    <section class="surface">
+
+        <span class="eyebrow">START SOMETHING</span>
+
+        <h2>Create a study group</h2>
+
+        <form method="post">
+
+            <label>Group name</label>
+            <input
+                name="name"
+                placeholder="e.g. Finance Study Circle"
+                required
+            >
+
+            <label>Subject</label>
+            <input
+                name="subject"
+                placeholder="e.g. Accounting"
+                required
+            >
+
+            <label>Description</label>
+            <textarea
+                name="description"
+                placeholder="What will your group focus on?"
+            ></textarea>
+
+            <button class="btn btn-primary">
+                Create group ↗
+            </button>
+
+        </form>
+
+    </section>
+
+    <section>
+
+        <div class="surface-heading">
+
+            <div>
+                <span class="eyebrow">THE COMMUNITY</span>
+                <h2>Explore groups</h2>
+            </div>
+
+            <span class="count-pill">
+                {{ groups|length }} groups
+            </span>
+
+        </div>
+
+        {% for g in groups %}
+
+            <article class="group-card">
+
+                <div class="group-symbol">◈</div>
+
+                <div class="group-info">
+
+                    <h3>{{ g.name }}</h3>
+
+                    <span class="subject-pill">
+                        {{ g.subject }}
+                    </span>
+
+                    <p>
+                        {{ g.description or
+                        'A space to share ideas and make progress together.' }}
+                    </p>
+
+                    <small>
+                        ♧ &nbsp;{{ g.members }} members
+                    </small>
+
+                </div>
+
+                {% if g.id in joined %}
+
+                    <span class="joined-pill">
+                        ✓ Joined
+                    </span>
+
+                {% else %}
+
+                    <form
+                        method="post"
+                        action="{{ url_for('join_group',group_id=g.id) }}"
+                    >
+
+                        <button class="btn btn-outline">
+                            Join ↗
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </article>
+
+        {% else %}
+
+            <div class="surface empty-state">
+
+                <span>◈</span>
+
+                <p>
+                    No groups yet. Be the first to create a learning circle.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+{% endblock %}

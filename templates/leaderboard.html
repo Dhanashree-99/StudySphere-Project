@@ -1,0 +1,123 @@
+
+{% extends "base.html" %}
+
+{% block title %}Rewards — Study Sphere{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <span class="eyebrow">CELEBRATE YOUR CONSISTENCY</span>
+
+    <h1>Progress looks <em>good on you.</em></h1>
+
+    <p>
+        Every completed task is a win. Keep collecting them.
+    </p>
+
+</div>
+
+<section class="surface reward-banner">
+
+    <div>
+
+        <span class="eyebrow">YOUR REWARD BALANCE</span>
+
+        <h2>{{ me.name }}</h2>
+
+        <p>
+            Keep showing up for your goals.
+            Your effort adds up.
+        </p>
+
+        <div class="badges">
+
+            <span class="reward-badge">
+                🌱 Getting Started
+            </span>
+
+            {% if me.points >= 50 %}
+
+                <span class="reward-badge">
+                    ⭐ Focus Builder
+                </span>
+
+            {% endif %}
+
+            {% if me.points >= 100 %}
+
+                <span class="reward-badge">
+                    🏆 Study Champion
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="reward-total">
+
+        <span>YOUR POINTS</span>
+
+        <strong>{{ me.points }}</strong>
+
+        <small>✧ Earn 10 points per completed task</small>
+
+    </div>
+
+</section>
+
+<section class="surface">
+
+    <div class="surface-heading">
+
+        <div>
+            <span class="eyebrow">THE LEARNING COMMUNITY</span>
+            <h2>Top learners</h2>
+        </div>
+
+        <span class="count-pill">Top 20</span>
+
+    </div>
+
+    {% for u in users %}
+
+        <div class="leader-row">
+
+            <span class="leader-rank">
+                {{ '%02d'|format(loop.index) }}
+            </span>
+
+            <span class="leader-avatar">
+                {{ u.name[:1]|upper }}
+            </span>
+
+            <b>
+
+                {{ u.name }}
+
+                {% if u.name == me.name %}
+                    <small class="you-label">YOU</small>
+                {% endif %}
+
+            </b>
+
+            <strong>
+                {{ u.points }}
+                <small>PTS</small>
+            </strong>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <p>Be the first learner on the leaderboard.</p>
+        </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

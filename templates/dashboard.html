@@ -1,0 +1,172 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Your dashboard — Study Sphere
+{% endblock %}
+
+{% block content %}
+
+<section class="welcome-panel">
+
+    <div>
+
+        <span class="eyebrow">YOUR PERSONAL SPACE</span>
+
+        <h1>
+            Welcome back, {{ user.name.split(' ')[0] }}
+            <span class="wave">✦</span>
+        </h1>
+
+        <p>
+            Every focused session brings you one step closer.
+        </p>
+
+    </div>
+
+    <div class="points-chip">
+
+        <span>YOUR POINTS</span>
+
+        <strong>{{ user.points }}</strong>
+
+        <small>✧ Keep building momentum</small>
+
+    </div>
+
+</section>
+
+<div class="stats-grid">
+
+    <article class="stat-card">
+        <span class="stat-symbol">◈</span>
+        <small>MY GROUPS</small>
+        <strong>{{ groups|length }}</strong>
+        <span>Learning together</span>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-symbol">◷</span>
+        <small>STUDY TASKS</small>
+        <strong>{{ tasks|length }}</strong>
+        <span>Goals in your planner</span>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-symbol">✧</span>
+        <small>REWARD POINTS</small>
+        <strong>{{ user.points }}</strong>
+        <span>Earned through progress</span>
+    </article>
+
+</div>
+
+<div class="content-grid">
+
+    <section class="surface">
+
+        <div class="surface-heading">
+
+            <div>
+                <span class="eyebrow">YOUR COMMUNITY</span>
+                <h2>My study groups</h2>
+            </div>
+
+            <a class="subtle-link" href="{{ url_for('groups') }}">
+                Explore all ↗
+            </a>
+
+        </div>
+
+        {% for g in groups %}
+
+            <div class="list-row">
+
+                <span class="row-icon">◈</span>
+
+                <div>
+                    <b>{{ g.name }}</b>
+                    <small>{{ g.subject }}</small>
+                </div>
+
+                <span class="row-arrow">↗</span>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <span>◈</span>
+
+                <p>
+                    Your next great study session could start with a group.
+                </p>
+
+                <a href="{{ url_for('groups') }}">
+                    Find a group ↗
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+    <section class="surface">
+
+        <div class="surface-heading">
+
+            <div>
+                <span class="eyebrow">FRESH FROM THE LIBRARY</span>
+                <h2>Recent materials</h2>
+            </div>
+
+            <a class="subtle-link" href="{{ url_for('materials') }}">
+                View library ↗
+            </a>
+
+        </div>
+
+        {% for m in materials %}
+
+            <div class="list-row">
+
+                <span class="row-icon">▤</span>
+
+                <div>
+                    <b>{{ m.title }}</b>
+                    <small>{{ m.subject }}</small>
+                </div>
+
+                <a class="row-arrow"
+                   href="{{ url_for('download',filename=m.filename) }}">
+                    ↓
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <span>▤</span>
+
+                <p>
+                    Your shared learning library is waiting
+                    for its first resource.
+                </p>
+
+                <a href="{{ url_for('materials') }}">
+                    Browse materials ↗
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+{% endblock %}

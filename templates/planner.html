@@ -1,0 +1,149 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Page Heading -->
+<div class="page-heading">
+    <span class="eyebrow">YOUR LEARNING JOURNEY</span>
+    <h1>Study <em>Planner</em></h1>
+    <p>Plan your study sessions, track your progress and achieve your goals.</p>
+</div>
+
+<!-- Statistics Cards -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <span class="stat-symbol">📚</span>
+        <small>TOTAL TASKS</small>
+        <strong>{{ total }}</strong>
+        <span>Study targets created</span>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-symbol">✓</span>
+        <small>COMPLETED TASKS</small>
+        <strong>{{ completed }}</strong>
+        <span>Targets successfully completed</span>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-symbol">📈</span>
+        <small>OVERALL PROGRESS</small>
+        <strong>{{ progress }}%</strong>
+        <span>Your learning progress</span>
+    </div>
+
+</div>
+
+<!-- Add Study Target -->
+<section class="surface planner-add">
+
+    <span class="eyebrow">STAY ORGANIZED</span>
+    <h2>Create a Study Target</h2>
+
+    <form method="POST" class="planner-form">
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Enter your study task..."
+            required
+        >
+
+        <input
+            type="date"
+            name="target_date"
+            value="{{ today }}"
+            required
+        >
+
+        <button type="submit" class="btn btn-primary">
+            + Add Target
+        </button>
+
+    </form>
+
+    <p class="hint">
+        Set a target date and complete your tasks to earn 10 reward points.
+    </p>
+
+</section>
+
+<!-- Study Progress -->
+<section class="surface">
+
+    <div class="surface-heading">
+        <div>
+            <span class="eyebrow">YOUR PERFORMANCE</span>
+            <h2>Study Progress</h2>
+        </div>
+
+        <span class="count-pill">{{ progress }}% Completed</span>
+    </div>
+
+    <div class="progress-track">
+        <div
+            class="progress-fill"
+            style="width: {{ progress }}%;">
+        </div>
+    </div>
+
+    <p class="hint">
+        You have completed {{ completed }} out of {{ total }} study tasks.
+    </p>
+
+</section>
+
+<!-- Task List -->
+<section class="surface">
+
+    <div class="surface-heading">
+        <div>
+            <span class="eyebrow">DAILY ORGANIZATION</span>
+            <h2>My Study Tasks</h2>
+        </div>
+
+        <span class="count-pill">{{ total }} Tasks</span>
+    </div>
+
+    {% for t in tasks %}
+
+    <div class="task-row">
+
+        <form
+            method="POST"
+            action="{{ url_for('toggle_task', task_id=t['id']) }}"
+        >
+
+            <button
+                type="submit"
+                class="task-check {{ 'is-done' if t['completed'] else '' }}"
+                title="Mark task as complete or incomplete"
+            >
+                {{ '✓' if t['completed'] else '○' }}
+            </button>
+
+        </form>
+
+        <span class="task-title {{ 'completed' if t['completed'] else '' }}">
+            {{ t['title'] }}
+        </span>
+
+        <small>📅 {{ t['target_date'] }}</small>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <span>📖</span>
+        <h3>No study targets yet</h3>
+        <p>Create your first study target and start tracking your learning progress.</p>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}
